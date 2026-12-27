@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Kestrel for iPhone</title>
+<title>Kestrel</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kestrel">
@@ -10,7 +10,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<meta name="description" content="A Roblox launcher and FPS guide for iPhone.">
+<meta name="description" content="A Roblox launcher and FPS guide for your phone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kestrel">
+<meta property="og:description" content="Open your Roblox games in one tap and get the best FPS your phone can do.">
+<meta property="og:url" content="https://carmelostribling34-collab.github.io/kestrel/">
+<meta property="og:image" content="https://carmelostribling34-collab.github.io/kestrel/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kestrel, a pixel art falcon flying over floating islands">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#12171C">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#E9EDF0,#12171C);--panel:light-dark(#FAFBFC,#1A2128);--raised:light-dark(#DAE1E6,#242D36);--line:light-dark(#BCC7CF,#35414C);
@@ -142,7 +151,7 @@ dialog form{display:grid;gap:16px;padding:22px 18px calc(22px + var(--b))}
 .head{display:flex;justify-content:space-between;align-items:center}
 .err{color:var(--warn);font-size:15px}
 .pop li{display:flex;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.pop canvas{width:44px;height:44px;border-radius:9px;flex:none}.pop span{flex:1}
-#toast{position:fixed;left:50%;bottom:calc(var(--b) + 74px);transform:translateX(-50%);background:#EDF1F4;color:#1A2229;border-radius:12px;padding:6px 6px 6px 18px;display:flex;align-items:center;gap:12px;font-size:15px;width:max-content;max-width:92vw;z-index:5}
+#toast{min-height:56px;position:fixed;left:50%;bottom:calc(var(--b) + 74px);transform:translateX(-50%);background:#EDF1F4;color:#1A2229;border-radius:12px;padding:6px 6px 6px 18px;display:flex;align-items:center;gap:12px;font-size:15px;width:max-content;max-width:92vw;z-index:5}
 #toast button{background:#1A2229;color:#fff}
 
 @media(min-width:760px){.duo{grid-template-columns:1fr 1fr;gap:36px}h1{font-size:42px}dialog{border-radius:20px;margin:auto}}
@@ -183,10 +192,10 @@ dialog form{display:grid;gap:16px;padding:22px 18px calc(22px + var(--b))}
 </main>
 
 <main class="page" id="performance" hidden><div class="wrap">
-  <header><h1>Performance</h1><p class="soft">On iPhone no app is allowed to change another, so Kestrel can’t reach into Roblox like it does on PC. You set these once in Roblox and they stay.</p></header>
+  <header><h1>Performance</h1><p class="soft" data-droid="Phones don’t let one app change another, so Kestrel can’t reach into Roblox like it does on PC. You set these once in Roblox and they stay.">On iPhone no app is allowed to change another, so Kestrel can’t reach into Roblox like it does on PC. You set these once in Roblox and they stay.</p></header>
   <div class="duo">
     <section>
-      <label class="f">Your phone<select id="model"></select></label>
+      <label class="f ios-only">Your phone<select id="model"></select></label>
       <p id="hz"></p>
       <div class="seg" id="presets" role="group" aria-label="Graphics preset"></div>
       <p class="soft" id="pnote"></p>
@@ -200,7 +209,7 @@ dialog form{display:grid;gap:16px;padding:22px 18px calc(22px + var(--b))}
     </section>
   </div>
   <div class="duo">
-    <section>
+    <section class="ios-only">
       <h2>Switch everything on when Roblox opens</h2>
       <p class="soft">Apple’s Shortcuts app can get your phone ready every time you open Roblox, and put it back when you leave. This is the closest thing to Kestrel on PC.</p>
       <div class="seg" id="ios" role="group" aria-label="iOS version"><button type="button" data-v="27">iOS 27</button><button type="button" data-v="26">iOS 26 or older</button></div>
@@ -211,7 +220,7 @@ dialog form{display:grid;gap:16px;padding:22px 18px calc(22px + var(--b))}
       <h2>Get the phone ready</h2>
       <p class="soft">Biggest difference first. Tap each one when it’s done.</p>
       <ul class="check" id="list"></ul>
-      <div class="note"><h3>Skip “FPS booster” apps</h3><p>iOS gives no app access to another app’s speed, so they can’t do what they promise.</p></div>
+      <div class="note"><h3>Skip “FPS booster” apps</h3><p data-droid="No app can raise Roblox’s own frame limit from outside, so they can’t do what they promise.">iOS gives no app access to another app’s speed, so they can’t do what they promise.</p></div>
       <p class="soft" id="saved"></p>
     </section>
   </div>
@@ -235,7 +244,7 @@ dialog form{display:grid;gap:16px;padding:22px 18px calc(22px + var(--b))}
 </div></main>
 
 <main class="page" id="speed-check" hidden><div class="wrap">
-  <header><h1>Speed check</h1><p class="soft">Finds out if your phone is running at full speed right now. Heat and Low Power Mode both slow Roblox down without telling you.</p></header>
+  <header><h1>Speed check</h1><p class="soft" data-droid="Finds out if your phone is running at full speed right now. Heat and battery saving both slow Roblox down without telling you.">Finds out if your phone is running at full speed right now. Heat and Low Power Mode both slow Roblox down without telling you.</p></header>
   <div class="duo">
     <section><canvas id="sky" aria-hidden="true"></canvas><button class="main" id="run" type="button" style="min-height:58px;font-size:20px">Check now</button></section>
     <section>
@@ -245,7 +254,7 @@ dialog form{display:grid;gap:16px;padding:22px 18px calc(22px + var(--b))}
       </div>
       <div class="verdict" id="verdict" aria-live="polite"></div>
       <ul class="hist" id="hist"></ul>
-      <p class="soft">This measures your phone, not Roblox. Safari itself stops at 60 frames a second, even on a 120 Hz iPhone.</p>
+      <p class="soft" data-droid="This measures your phone, not Roblox.">This measures your phone, not Roblox. Safari itself stops at 60 frames a second, even on a 120 Hz iPhone.</p>
     </section>
   </div>
 </div></main>
@@ -261,12 +270,9 @@ dialog form{display:grid;gap:16px;padding:22px 18px calc(22px + var(--b))}
 </form></dialog>
 <dialog id="how" aria-labelledby="howh"><form method="dialog">
   <div class="head"><h2 id="howh">Put Kestrel on your Home Screen</h2><button>Close</button></div>
-  <ol class="steps">
-    <li><div><span>In Safari, tap the page menu button next to the address, then <b>Share</b>. On some phones the Share button is already showing.</span></div></li>
-    <li><div><span>Scroll down and tap <b>Add to Home Screen</b>.</span></div></li>
-    <li><div><span>Turn on <b>Open as Web App</b>, then tap <b>Add</b>.</span></div></li>
-  </ol>
-  <p class="soft">It then opens from its own icon, fills the screen, and works without a connection.</p>
+  <ol class="steps" id="hows"></ol>
+  <p class="soft" id="hown"></p>
+  <button type="button" id="copy">Copy link</button>
 </form></dialog>
 <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
 
@@ -277,6 +283,8 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const isPhone=/iPhone|iPod/.test(navigator.userAgent),isPad=/iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const droid=/Android/.test(navigator.userAgent),mobile=isPhone||isPad||droid;
 const framed=(()=>{try{return window.top!==window}catch(e){return true}})();
+const own=!framed&&!window.claude,installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,link=location.origin+location.pathname.replace(/index\.html$/,'');
+if(droid){document.querySelectorAll('[data-droid]').forEach(e=>{e.textContent=e.dataset.droid});document.querySelectorAll('.ios-only').forEach(e=>{e.hidden=true});$('t-effects').hidden=$('c-look').hidden=true}
 
 /* ---------- Places ---------- */
 const W=[
@@ -487,11 +495,25 @@ function drawPlay(){
   const T=$('tiles');T.replaceChildren(...games.map(x=>{const c=el('canvas'),b=el('button',{type:'button',onclick(){sel=x.id;local();drawPlay()}},c,el('span',{textContent:x.name}));b.setAttribute('aria-pressed',x.id===sel);b.setAttribute('aria-label',x.name);b.dataset.id=x.id;thumb(c,x.world,hash(x.id));return b}));
   const a=el('button',{type:'button',id:'plus',onclick:openAdd});a.innerHTML='<i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>Add a game</span>';T.append(a);
   if(S.p!==p||!S.L)build(p);wake()}
-if(isPhone&&!framed&&!window.claude&&navigator.standalone===false){$('inst').hidden=false;$('inst').onclick=()=>$('how').showModal();$('how').onclick=e=>{if(e.target===$('how'))$('how').close()}}
+/* Installing and sharing */
+const uA=navigator.userAgent,inApp=droid?/; wv\)/.test(uA):!/Safari\//.test(uA),other=/CriOS|FxiOS|EdgiOS|OPT\/|OPiOS|DuckDuckGo|GSA\//.test(uA);
+const HOW=inApp?[['This page is open inside another app, which can’t install it. Tap <b>Copy link</b> below.','Open <b>'+(droid?'Chrome':'Safari')+'</b> and paste the link at the top.','Tap <b>Install</b> there.'],'']
+ :droid?[['Open your browser’s menu. It’s usually three dots or three lines.','Tap <b>Install app</b>, <b>Add page to</b> or <b>Add to Home screen</b>.','Tap <b>Install</b> or <b>Add</b>.'],'If you don’t see any of those, copy the link and open it in Chrome.']
+ :other?[['Tap your browser’s <b>Share</b> button.','Scroll down and tap <b>Add to Home Screen</b>.','Tap <b>Add</b>.'],'If you don’t see Add to Home Screen, copy the link and open it in Safari.']
+ :[['Tap the page menu button next to the address, then <b>Share</b>. On some phones the Share button is already showing.','Scroll down and tap <b>Add to Home Screen</b>.','Turn on <b>Open as Web App</b>, then tap <b>Add</b>.'],'If you don’t see Add to Home Screen, copy the link and open it in the Safari app.'];
+$('hows').innerHTML=HOW[0].map(s=>'<li><div><span>'+s+'</span></div></li>').join('');$('hown').textContent=HOW[1];$('hown').hidden=!HOW[1];$('copy').classList.toggle('main',inApp);
+const copy=async b=>{const t=b.textContent;try{await navigator.clipboard.writeText(link);b.textContent='Copied'}catch(e){b.textContent=link}setTimeout(()=>{b.textContent=t},4000)};
+const share=async()=>{if(!navigator.share)return copy($('inst'));try{await navigator.share({title:'Kestrel',text:'Kestrel, a Roblox launcher for your phone',url:link})}catch(e){}};
+let ask=null;
+$('inst').hidden=!(own&&mobile);$('inst').textContent=installed?'Share':'Install';$('inst').classList.toggle('main',!installed);
+$('inst').onclick=async()=>{if(installed)return share();if(!ask)return $('how').showModal();const a=ask;ask=null;a.prompt()};
+$('copy').onclick=()=>copy($('copy'));$('how').onclick=e=>{if(e.target===$('how'))$('how').close()};
+addEventListener('beforeinstallprompt',e=>{if(droid){e.preventDefault();ask=e}});
+addEventListener('appinstalled',()=>{if(droid){$('inst').hidden=true;toast('Installed. Kestrel is with your other apps.')}});
 $('scene').onclick=()=>{const g=cur();if(!g)return;const i=T_=>W.findIndex(w=>w.id===T_);g.world=W[(i(world(g.world).id)+1)%W.length].id;saveGame(g);drawPlay()};
 $('go').addEventListener('click',()=>{bird.to=1;setTimeout(()=>{bird.to=0},1600)});
 let undo=null,tt=0;
-const toast=(t,u)=>{$('toast').firstElementChild.textContent=t;undo=u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true},6000)};
+const toast=(t,u)=>{$('toast').firstElementChild.textContent=t;undo=u;$('toast').lastElementChild.hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true},6000)};
 $('toast').lastElementChild.onclick=()=>{$('toast').hidden=true;undo?.()};
 $('rm').onclick=()=>{const g=cur(),i=games.indexOf(g);if(!g)return;games.splice(i,1);saveGame(g,true);sel=(games[i]||games[i-1]||{}).id;local();drawPlay();toast(g.name+' removed',()=>{games.splice(i,0,g);sel=g.id;saveGame(g);drawPlay()})};
 $('c-gfx').onclick=()=>go('performance');$('c-look').onclick=()=>go('effects');
@@ -554,7 +576,7 @@ SE (2nd generation)|60|375x667
 11 Pro Max|60|414x896`.split('\n').map(l=>{const[n,hz,d]=l.split('|');return{id:n,n:'iPhone '+n,hz:+hz,d,power:/^(1[5-8]|Air|Duo)/.test(n),adapt:/^(1[678]|15 Pro|Air|Duo)/.test(n)}}).concat({id:'ipadpro',n:'iPad Pro',hz:120,pad:1},{id:'ipad',n:'Other iPad',hz:60,pad:1});
 const scr=[Math.min(screen.width,screen.height),Math.max(screen.width,screen.height)].join('x');
 const model=()=>M.find(m=>m.id===prefs.model);
-const hz=()=>model()?.hz||0;
+const hz=()=>droid?60:model()?.hz||0;
 const gkey=()=>prefs.preset+'/'+(hz()||'?');
 {const s=$('model'),opt=m=>el('option',{value:m.id,textContent:m.n}),hit=isPhone?M.filter(m=>m.d===scr):isPad?M.filter(m=>m.pad):[];
  s.append(el('option',{value:'',textContent:'Choose your iPhone'}));if(hit.length)s.append(el('optgroup',{label:'Matches this screen'},...hit.map(opt)));s.append(el('optgroup',{label:hit.length?'Everything else':'iPhone and iPad'},...M.filter(m=>!hit.includes(m)).map(opt)));
@@ -566,7 +588,11 @@ const STEP={
 26:['Open <b>Shortcuts</b>, go to the <b>Automation</b> tab and tap +.','Choose <b>App</b> and pick Roblox. Tick <b>Is Opened</b>, select <b>Run Immediately</b>, then tap Next.',['Start a new blank automation and add these actions.',1],['Do it again with <b>Is Closed</b> ticked, using these.',0]]};
 function acts(on){const l=look(),a=[];if(on)a.push(['#F4B400','Set Low Power Mode','Off']);a.push(['#5E5CE6','Set Focus: Do Not Disturb',on?'On':'Off']);if(l.k)a.push(['#E0559A','Set Color Filters',on?'On':'Off']);
   return'<div class="sc">'+a.map(([c,n,v])=>`<span style="--c:${c}">${n}<b>${v}</b></span>`).join('')+'</div>'}
-const items=()=>{const m=model(),h=hz();return[
+const items=()=>{const m=model(),h=hz();return droid?[
+ ['lpm','Turn off Battery Saver','It slows the phone down to save power. Look in Settings, Battery. Some phones call it Power Saving.'],
+ ['cool','Keep it cool','Heat is what usually drops frames after a while. Take off a thick case, stay out of the sun, and don’t charge while you play.'],
+ ['upd','Update Roblox and your phone','Newer versions fix slowdowns and crashes.'],
+ ['boot','Restart it if Roblox keeps closing','That frees up memory. You don’t need to do it every time.']]:[
  ['lpm','Turn off Low Power Mode','It slows the phone down'+(h===120?' and holds the screen at 60 Hz':'')+'. Settings, Battery'+(m?.power?', Power Mode':'')+'.'],
  ['cool','Keep it cool','Heat is what usually drops frames after a while. Take off a thick case, stay out of the sun, and don’t charge while you play.'],
  h!==60&&['lfr','Check Limit Frame Rate is off','If it’s on, a 120 Hz screen stops at 60. Settings, Accessibility, Motion.'],
@@ -575,11 +601,11 @@ const items=()=>{const m=model(),h=hz();return[
  ['boot','Restart it if Roblox keeps closing','That frees up memory. You don’t need to do it every time.']].filter(Boolean)};
 function drawPerf(){
   const m=model(),h=hz(),p=PRE[prefs.preset],fps=h===60?60:120;$('model').value=m?m.id:'';
-  $('hz').innerHTML=!m?'Pick your phone to see how many frames a second it can show.':h===120?'Its screen shows up to <b>120 frames a second</b>. Roblox runs at 60 until you change it.':'Its screen shows <b>60 frames a second</b> at most, so the goal is a steady 60.';
+  $('hz').innerHTML=droid?'Roblox runs at up to <b>60 frames a second</b> on Android, so the goal is a steady 60.':!m?'Pick your phone to see how many frames a second it can show.':h===120?'Its screen shows up to <b>120 frames a second</b>. Roblox runs at 60 until you change it.':'Its screen shows <b>60 frames a second</b> at most, so the goal is a steady 60.';
   [...$('presets').children].forEach((b,i)=>b.setAttribute('aria-pressed',Object.keys(PRE)[i]===prefs.preset));$('pnote').textContent=p.d;
   const pick=(n,v,s=1)=>`<div><dt>${n}</dt><dd${s?' class="set"':''}><u>‹</u><b>${v}</b><u>›</u></dd></div>`;
-  $('rbx').innerHTML='<div class="tabs"><span>People</span><b>Settings</b><span>Report</span><span>Help</span></div><dl>'+pick('Graphics Mode','Manual')+`<div><dt>Graphics Quality</dt><dd class="set" aria-label="${p.q} of 10"><u class="rnd">−</u><span class="q">${Array.from({length:10},(_,i)=>`<s${i<p.q?' class="on"':''}></s>`).join('')}</span><u class="rnd">+</u></dd></div>`+pick('Reduce motion',p.rm)+`<div><dt>Maximum Frame Rate</dt><dd class="set"><span class="drop"><b style="text-align:left">${fps} FPS</b>▾</span></dd></div></dl>`;
-  $('fnote').textContent=h===60?'If you don’t see Maximum Frame Rate, leave it. 60 is already the normal setting.':'Roblox only started adding Maximum Frame Rate to iPhone and iPad in November 2026. If it’s missing, update Roblox. If 120 stutters or the phone gets hot, 60 will feel better.';
+  $('rbx').innerHTML='<div class="tabs"><span>People</span><b>Settings</b><span>Report</span><span>Help</span></div><dl>'+pick('Graphics Mode','Manual')+`<div><dt>Graphics Quality</dt><dd class="set" aria-label="${p.q} of 10"><u class="rnd">−</u><span class="q">${Array.from({length:10},(_,i)=>`<s${i<p.q?' class="on"':''}></s>`).join('')}</span><u class="rnd">+</u></dd></div>`+pick('Reduce motion',p.rm)+(droid?'':`<div><dt>Maximum Frame Rate</dt><dd class="set"><span class="drop"><b style="text-align:left">${fps} FPS</b>▾</span></dd></div>`)+'</dl>';
+  $('fnote').textContent=droid?'Roblox hasn’t added its Maximum Frame Rate setting to Android yet, so there’s nothing higher to pick.':h===60?'If you don’t see Maximum Frame Rate, leave it. 60 is already the normal setting.':'Roblox only started adding Maximum Frame Rate to iPhone and iPad in November 2026. If it’s missing, update Roblox. If 120 stutters or the phone gets hot, 60 will feel better.';
   $('d-roblox').setAttribute('aria-pressed',prefs.robloxDone===gkey());$('d-auto').setAttribute('aria-pressed',!!prefs.autoDone);
   const v=prefs.ios||(ver&&ver<27&&ver>17?'26':'27');[...$('ios').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   $('auto').innerHTML=STEP[v].map(s=>`<li><div>${Array.isArray(s)?`<span>${s[0]}</span>`+acts(s[1]):`<span>${s}</span>`}</div></li>`).join('');
@@ -633,7 +659,7 @@ function drawSpeed(){
 $('run').onclick=check;
 
 /* ---------- Moving around ---------- */
-const TABS=['play','performance','effects','speed-check'];
+const TABS=['play','performance','effects','speed-check'].filter(t=>!droid||t!=='effects');if(droid)$('effects').hidden=true;
 function show(){const h=location.hash.slice(1);tab=TABS.includes(h)?h:'play';for(const t of TABS){$(t).hidden=t!==tab;t===tab?$('t-'+t).setAttribute('aria-current','page'):$('t-'+t).removeAttribute('aria-current')}
   document.body.classList.toggle('home',tab==='play');if(tab==='play'){build(world(cur()?.world));wake()}if(tab==='effects')drawLook();if(tab==='speed-check'){drawSpeed();drawSky()}}
 function go(t){if(location.hash!=='#'+t)location.hash=t;show()}
@@ -642,7 +668,7 @@ addEventListener('hashchange',show);
 const draw=()=>{drawPlay();drawPerf();if(tab==='effects')drawLook();if(tab==='speed-check')drawSpeed()};
 let rt=0;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(tab==='play')build(world(cur()?.world));if(tab==='effects')drawStage();if(tab==='speed-check'&&!busy)drawSky()},60)});ro.observe(document.body);
 const QR='<svg viewBox="-2 -2 37 37" role="img" aria-label="Code that opens Kestrel" shape-rendering="crispEdges"><path fill="#12171C" d="M0 0h7v1h-7zM8 0h1v1h-1zM12 0h2v1h-2zM16 0h5v1h-5zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h3v1h-3zM13 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM20 1h2v1h-2zM23 1h2v1h-2zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h2v1h-2zM12 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM19 2h2v1h-2zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM11 4h4v1h-4zM20 4h2v1h-2zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM12 5h3v1h-3zM19 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h3v1h-3zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM16 8h3v1h-3zM21 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h2v1h-2zM0 9h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM18 9h4v1h-4zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM3 10h4v1h-4zM14 10h1v1h-1zM16 10h2v1h-2zM20 10h1v1h-1zM22 10h8v1h-8zM32 10h1v1h-1zM0 11h1v1h-1zM2 11h2v1h-2zM7 11h3v1h-3zM12 11h5v1h-5zM18 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM31 11h2v1h-2zM0 12h2v1h-2zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h1v1h-1zM11 12h2v1h-2zM15 12h1v1h-1zM18 12h1v1h-1zM22 12h4v1h-4zM28 12h2v1h-2zM1 13h4v1h-4zM7 13h1v1h-1zM10 13h3v1h-3zM16 13h1v1h-1zM18 13h5v1h-5zM27 13h1v1h-1zM30 13h2v1h-2zM1 14h2v1h-2zM5 14h3v1h-3zM15 14h5v1h-5zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM1 15h2v1h-2zM4 15h2v1h-2zM7 15h2v1h-2zM12 15h2v1h-2zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h4v1h-4zM25 15h6v1h-6zM0 16h1v1h-1zM6 16h4v1h-4zM11 16h1v1h-1zM13 16h3v1h-3zM18 16h5v1h-5zM25 16h2v1h-2zM28 16h3v1h-3zM0 17h4v1h-4zM7 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h4v1h-4zM28 17h2v1h-2zM31 17h2v1h-2zM0 18h7v1h-7zM9 18h4v1h-4zM14 18h4v1h-4zM20 18h1v1h-1zM24 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM1 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM28 19h1v1h-1zM31 19h2v1h-2zM1 20h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h1v1h-1zM14 20h2v1h-2zM18 20h1v1h-1zM21 20h1v1h-1zM25 20h1v1h-1zM29 20h3v1h-3zM0 21h1v1h-1zM2 21h1v1h-1zM5 21h1v1h-1zM7 21h3v1h-3zM14 21h2v1h-2zM18 21h6v1h-6zM26 21h1v1h-1zM29 21h2v1h-2zM32 21h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM6 22h2v1h-2zM9 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM21 22h1v1h-1zM23 22h2v1h-2zM26 22h1v1h-1zM30 22h3v1h-3zM1 23h1v1h-1zM3 23h1v1h-1zM8 23h4v1h-4zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h3v1h-3zM26 23h4v1h-4zM31 23h1v1h-1zM0 24h1v1h-1zM3 24h1v1h-1zM6 24h3v1h-3zM12 24h4v1h-4zM17 24h2v1h-2zM22 24h7v1h-7zM31 24h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM13 25h3v1h-3zM17 25h3v1h-3zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h2v1h-2zM0 26h7v1h-7zM8 26h2v1h-2zM11 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h2v1h-2zM13 27h1v1h-1zM15 27h2v1h-2zM19 27h1v1h-1zM21 27h1v1h-1zM23 27h2v1h-2zM28 27h3v1h-3zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM9 28h2v1h-2zM12 28h2v1h-2zM17 28h1v1h-1zM20 28h9v1h-9zM30 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM11 30h1v1h-1zM14 30h1v1h-1zM17 30h2v1h-2zM21 30h2v1h-2zM24 30h1v1h-1zM26 30h2v1h-2zM29 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM14 31h7v1h-7zM23 31h3v1h-3zM27 31h2v1h-2zM32 31h1v1h-1zM0 32h7v1h-7zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h3v1h-3zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h3v1h-3z"/></svg>';
-if(QR&&!isPhone&&!isPad){$('qr').innerHTML='<h2>Get it on your iPhone</h2>'+QR+'<p class="soft">Point the iPhone camera at this, '+(window.claude?'then sign in to Claude.':'then tap Install.')+'</p>';$('qr').className='has'}
+if(QR&&!mobile){$('qr').innerHTML='<h2>Get it on your '+(own?'phone':'iPhone')+'</h2>'+QR+'<p class="soft">Point the phone’s camera at this, '+(window.claude?'then sign in to Claude.':'then tap Install.')+'</p>'+(own?'<button type="button" id="qcopy">Copy link to share</button>':'');$('qr').className='has';if(own)$('qcopy').onclick=()=>copy($('qcopy'))}
 function start(d){if(d?.add){$('link').value=d.link||'';$('gname').value=d.name||'';$('gname').dataset.own=d.own||''}draw();show();if(d?.add)openAdd();connect()}
 if(!framed&&!window.claude&&'serviceWorker'in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({add:$('add').open,link:$('link').value,name:$('gname').value,own:$('gname').dataset.own||''}));

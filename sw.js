@@ -1,5 +1,5 @@
 // Keeps a copy so Kestrel opens without a connection. Online, the newest version always wins.
-const NAME='kestrel-76aab3ce',FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const NAME='kestrel-e7abe154',FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('kestrel-')&&n!==NAME).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{
