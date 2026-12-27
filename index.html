@@ -55,7 +55,9 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 3px var(--accent)}
 .hud{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
 .hud>*{pointer-events:none}.hud button,.hud a,.tiles{pointer-events:auto}
 .top{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--t) + 14px) var(--r) 0 var(--l)}
-.tr{display:flex;gap:8px}
+.tr{display:flex;gap:8px}.tr button{white-space:nowrap}#scene{gap:0}
+@media(max-width:420px){.tr{gap:6px}.tr button{padding:0 11px;font-size:15px}}
+@media(max-width:366px){#scene span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 .top .brand{text-shadow:0 1px 6px rgb(0 0 0/.35)}
 .hud button:not(.main),.hud .btn:not(.main){background:var(--glass);color:var(--ink)}
 .now{display:grid;gap:14px;padding-bottom:16px}
@@ -490,7 +492,7 @@ function drawPlay(){
   const g=cur(),p=world(g?.world);if(g)sel=g.id;
   document.documentElement.style.setProperty('--accent',p.a);document.querySelectorAll('.fan').forEach(e=>fan(e,p.a));
   $('name').textContent=g?g.name:'No games yet';$('sub').textContent=g?(mobile?'Opens in the Roblox app':'On this computer it opens the game’s page on roblox.com'):'Add one and it shows up here';
-  $('go').hidden=$('rm').hidden=$('scene').hidden=!g;if(g){$('go').href=url(g);/^http/.test($('go').href)?$('go').target='_blank':$('go').removeAttribute('target')}$('scene').textContent='Scene: '+p.name;
+  $('go').hidden=$('rm').hidden=$('scene').hidden=!g;if(g){$('go').href=url(g);/^http/.test($('go').href)?$('go').target='_blank':$('go').removeAttribute('target')}$('scene').innerHTML='<span>Scene:&nbsp;</span>'+p.name;
   $('c-gfx').textContent=(prefs.robloxDone===gkey()?'Graphics: ':'Set up: ')+PRE[prefs.preset].n;$('c-look').textContent='Effects: '+look().n;
   const T=$('tiles');T.replaceChildren(...games.map(x=>{const c=el('canvas'),b=el('button',{type:'button',onclick(){sel=x.id;local();drawPlay()}},c,el('span',{textContent:x.name}));b.setAttribute('aria-pressed',x.id===sel);b.setAttribute('aria-label',x.name);b.dataset.id=x.id;thumb(c,x.world,hash(x.id));return b}));
   const a=el('button',{type:'button',id:'plus',onclick:openAdd});a.innerHTML='<i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>Add a game</span>';T.append(a);
